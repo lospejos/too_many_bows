@@ -51,7 +51,7 @@ public class LightOrbEntity extends Entity {
     }
 
     public void setLightLevel(int lightLevel) {
-        this.lightLevel = Mth.clamp(lightLevel, 0, 15);
+        this.lightLevel = Math.clamp(lightLevel, 0, 15);
     }
 
     public void refreshLifetime() {
@@ -139,7 +139,7 @@ public class LightOrbEntity extends Entity {
 
         if (currentState.isAir() || currentState.is(Blocks.LIGHT)) {
             BlockState lightState = Blocks.LIGHT.defaultBlockState()
-                    .setValue(LightBlock.LEVEL, Mth.clamp(this.lightLevel, 0, 15));
+                    .setValue(LightBlock.LEVEL, Math.clamp(this.lightLevel, 0, 15));
 
             this.level().setBlockAndUpdate(currentPos, lightState);
             this.lastLightPos = currentPos;
@@ -180,7 +180,7 @@ public class LightOrbEntity extends Entity {
             }
         }
 
-        this.lightLevel = Mth.clamp(in.getInt("LightLevel").orElse(this.lightLevel), 0, 15);
+        this.lightLevel = Math.clamp(in.getInt("LightLevel").orElse(this.lightLevel), 0, 15);
         this.lifetime = in.getInt("Lifetime").orElse(this.lifetime);
     }
 

@@ -119,7 +119,7 @@ public class AethersCallArrow extends AbstractArrow {
         level.playSound(
                 null,
                 x, y, z,
-                SoundEvents.AMETHYST_CLUSTER_BREAK,
+                SoundEvents.AMETHYST_CLUSTER.breakSound().orElseThrow(),
                 SoundSource.PLAYERS,
                 config.burst_sound_volume,
                 config.burst_sound_pitch

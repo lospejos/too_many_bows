@@ -7,6 +7,8 @@ import net.bandit.many_bows.config.PlatformCompatReloadRegistry;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.network.chat.Component;
 
 public class TmbCommands {
@@ -16,7 +18,7 @@ public class TmbCommands {
                                 Commands.CommandSelection selection) {
         dispatcher.register(
                 Commands.literal("tmb")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
                         .then(Commands.literal("reload")
                                 .executes(context -> reloadAll(context.getSource()))
                                 .then(Commands.literal("all")

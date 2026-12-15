@@ -71,3 +71,15 @@ tasks.named('jar', Jar) {
         exclude 'META-INF/*.DSA'
     }
 }
+
+// Client game test: real client + integrated server. Run: `gradlew :fabric:runClientGameTest` (needs a display).
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'too_many_bows-test'
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
+        clearRunDirectory = true
+    }
+}

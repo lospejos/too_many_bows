@@ -131,7 +131,7 @@ public class SoulhoardBow extends ModBowItem {
                 player.getX(),
                 player.getY(),
                 player.getZ(),
-                empowered ? SoundEvents.WITHER_SHOOT : SoundEvents.BLAZE_SHOOT,
+                empowered ? SoundEvents.WITHER_SHOOT : SoundEvents.BLAZE_SHOOT.value(),
                 SoundSource.PLAYERS,
                 empowered ? config.empowered_fire_sound_volume : config.normal_fire_sound_volume,
                 empowered ? config.empowered_fire_sound_pitch : config.normal_fire_sound_pitch
@@ -265,7 +265,7 @@ public class SoulhoardBow extends ModBowItem {
 
     public static int getSoulCount(ItemStack stack) {
         CompoundTag tag = getCustomTag(stack);
-        return Mth.clamp(tag.getInt(SOULS_KEY).orElse(0), 0, getAbsoluteMaxSoulCapacity());
+        return Math.clamp(tag.getInt(SOULS_KEY).orElse(0), 0, getAbsoluteMaxSoulCapacity());
     }
 
     public static void setSoulCount(ItemStack stack, int amount) {
@@ -312,7 +312,7 @@ public class SoulhoardBow extends ModBowItem {
 
     private static void setSoulCountClamped(ItemStack stack, int amount, int cap) {
         CompoundTag tag = getCustomTag(stack);
-        tag.putInt(SOULS_KEY, Mth.clamp(amount, 0, Math.max(1, cap)));
+        tag.putInt(SOULS_KEY, Math.clamp(amount, 0, Math.max(1, cap)));
         setCustomTag(stack, tag);
     }
 

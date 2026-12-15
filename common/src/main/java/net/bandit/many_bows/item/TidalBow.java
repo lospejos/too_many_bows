@@ -152,7 +152,7 @@ public class TidalBow extends ModBowItem {
     public static float getPowerForTime(int pCharge) {
         float f = (float) pCharge / 16.0F;
         f = (f * f + f * 2.0F) / 3.0F;
-        return Mth.clamp(f, 0.0F, 1.0F);
+        return Math.clamp(f, 0.0F, 1.0F);
     }
 
     @Override

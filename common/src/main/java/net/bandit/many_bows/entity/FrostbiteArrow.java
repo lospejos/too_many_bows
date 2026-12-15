@@ -178,7 +178,7 @@ public class FrostbiteArrow extends AbstractArrow {
                 position.x,
                 position.y,
                 position.z,
-                SoundEvents.GLASS_BREAK,
+                SoundEvents.GLASS.breakSound().orElseThrow(),
                 this.getSoundSource(),
                 config.impact_sound_volume,
                 config.impact_sound_pitch

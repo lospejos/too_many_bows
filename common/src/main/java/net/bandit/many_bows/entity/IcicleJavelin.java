@@ -100,7 +100,7 @@ public class IcicleJavelin extends AbstractArrow {
                 this.getX(),
                 this.getY(),
                 this.getZ(),
-                SoundEvents.SNOW_STEP,
+                SoundEvents.SNOW.stepSound().orElseThrow(),
                 SoundSource.PLAYERS,
                 config.impact_sound_volume,
                 config.impact_sound_pitch

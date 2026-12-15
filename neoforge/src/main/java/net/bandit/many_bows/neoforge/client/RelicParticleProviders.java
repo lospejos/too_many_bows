@@ -1,38 +1,42 @@
 package net.bandit.many_bows.neoforge.client;
 
+import dev.architectury.registry.registries.RegistrySupplier;
 import net.bandit.many_bows.ManyBowsMod;
 import net.bandit.many_bows.client.particle.EventideStarParticle;
 import net.bandit.many_bows.client.particle.RelicCombatParticle;
 import net.bandit.many_bows.registry.RelicParticleRegistry;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.minecraft.client.particle.ParticleResources;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.core.registries.Registries;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
-@EventBusSubscriber(modid = ManyBowsMod.MOD_ID,
-        value = Dist.CLIENT)
 public final class RelicParticleProviders {
+    private static final DependentDeferredRegister.ParticleProviders PROVIDERS =
+            DependentDeferredRegister.createParticleProviders(ManyBowsMod.MOD_ID);
+
     private RelicParticleProviders() {}
 
-    @SubscribeEvent
-    public static void register(RegisterParticleProvidersEvent event) {
-        event.registerSpriteSet(RelicParticleRegistry.FALLING_STAR.get(),
-                EventideStarParticle.Provider::new);
-        event.registerSpriteSet(RelicParticleRegistry.RITUAL_STAR.get(),
-                sprites -> new EventideStarParticle.Provider(sprites, EventideStarParticle.Mode.RITUAL));
-        event.registerSpriteSet(RelicParticleRegistry.ANGEL_TRAIL.get(),
-                sprites -> new EventideStarParticle.Provider(sprites, EventideStarParticle.Mode.ANGEL));
-        event.registerSpriteSet(RelicParticleRegistry.STAR_BEACON.get(),
-                sprites -> new EventideStarParticle.Provider(sprites, EventideStarParticle.Mode.BEACON));
-        event.registerSpriteSet(RelicParticleRegistry.GOLD_SPARK.get(),
-                sprites -> new RelicCombatParticle.Provider(sprites, RelicCombatParticle.Mode.SPARK));
-        event.registerSpriteSet(RelicParticleRegistry.PRECISION_HALO.get(),
-                sprites -> new RelicCombatParticle.Provider(sprites, RelicCombatParticle.Mode.HALO));
-        event.registerSpriteSet(RelicParticleRegistry.SEVERANCE_FLASH.get(),
-                sprites -> new RelicCombatParticle.Provider(sprites, RelicCombatParticle.Mode.FRACTURE));
-        event.registerSpriteSet(RelicParticleRegistry.WYRM_MAW.get(),
-                sprites -> new RelicCombatParticle.Provider(sprites, RelicCombatParticle.Mode.MAW));
-        event.registerSpriteSet(RelicParticleRegistry.WYRM_SHOCKWAVE.get(),
-                sprites -> new RelicCombatParticle.Provider(sprites, RelicCombatParticle.Mode.SHOCKWAVE));
+    /** Client only: call from the mod constructor. */
+    public static void register(IEventBus modBus) {
+        add(RelicParticleRegistry.FALLING_STAR, EventideStarParticle.Provider::new);
+        add(RelicParticleRegistry.RITUAL_STAR, s -> new EventideStarParticle.Provider(s, EventideStarParticle.Mode.RITUAL));
+        add(RelicParticleRegistry.ANGEL_TRAIL, s -> new EventideStarParticle.Provider(s, EventideStarParticle.Mode.ANGEL));
+        add(RelicParticleRegistry.STAR_BEACON, s -> new EventideStarParticle.Provider(s, EventideStarParticle.Mode.BEACON));
+        add(RelicParticleRegistry.GOLD_SPARK, s -> new RelicCombatParticle.Provider(s, RelicCombatParticle.Mode.SPARK));
+        add(RelicParticleRegistry.PRECISION_HALO, s -> new RelicCombatParticle.Provider(s, RelicCombatParticle.Mode.HALO));
+        add(RelicParticleRegistry.SEVERANCE_FLASH, s -> new RelicCombatParticle.Provider(s, RelicCombatParticle.Mode.FRACTURE));
+        add(RelicParticleRegistry.WYRM_MAW, s -> new RelicCombatParticle.Provider(s, RelicCombatParticle.Mode.MAW));
+        add(RelicParticleRegistry.WYRM_SHOCKWAVE, s -> new RelicCombatParticle.Provider(s, RelicCombatParticle.Mode.SHOCKWAVE));
+        PROVIDERS.register(modBus);
+    }
+
+    private static void add(RegistrySupplier<SimpleParticleType> type,
+                            ParticleResources.SpriteParticleRegistration<SimpleParticleType> registration) {
+        DeferredHolder<ParticleType<?>, SimpleParticleType> holder =
+                DeferredHolder.create(Registries.PARTICLE_TYPE, type.getId());
+        PROVIDERS.registerSpriteRegistration(holder, registration);
     }
 }

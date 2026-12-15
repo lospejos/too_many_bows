@@ -70,7 +70,7 @@ public class IcicleJavelinBow extends ModBowItem {
             }
 
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                    SoundEvents.GLASS_BREAK, SoundSource.PLAYERS,
+                    SoundEvents.GLASS.breakSound().orElseThrow(), SoundSource.PLAYERS,
                     1.0F, 1.0F);
 
             player.awardStat(Stats.ITEM_USED.get(this));

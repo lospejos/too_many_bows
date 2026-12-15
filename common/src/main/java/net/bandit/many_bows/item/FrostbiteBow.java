@@ -52,7 +52,7 @@ public class FrostbiteBow extends ModBowItem {
                 if (!hasPlayedPullSound) {
                     level.playSound(null,
                             livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(),
-                            SoundEvents.SNOW_BREAK, SoundSource.PLAYERS,
+                            SoundEvents.SNOW.breakSound().orElseThrow(), SoundSource.PLAYERS,
                             0.5F, 1.0F
                     );
                     hasPlayedPullSound = true;
@@ -118,7 +118,7 @@ public class FrostbiteBow extends ModBowItem {
         }
 
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.GLASS_BREAK, SoundSource.PLAYERS,
+                SoundEvents.GLASS.breakSound().orElseThrow(), SoundSource.PLAYERS,
                 1.0F, 1.2F
         );
 

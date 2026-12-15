@@ -178,7 +178,7 @@ public abstract class ModBowItem extends BowItem {
 
         float scaledCharge = rawCharge * mult;
 
-        float pull01 = Mth.clamp(scaledCharge / 20.0F, 0.0F, 1.0F);
+        float pull01 = Math.clamp(scaledCharge / 20.0F, 0.0F, 1.0F);
 
         manybows$setPullVisual(stack, pull01);
     }

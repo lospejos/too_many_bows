@@ -19,7 +19,7 @@ public final class LanternLightHelper {
             return;
         }
 
-        int clampedLight = Mth.clamp(lightLevel, 0, 15);
+        int clampedLight = Math.clamp(lightLevel, 0, 15);
         if (clampedLight <= 0) {
             return;
         }

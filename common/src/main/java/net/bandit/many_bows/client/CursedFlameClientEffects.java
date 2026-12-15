@@ -19,9 +19,9 @@ public final class CursedFlameClientEffects {
     }
 
     private static int rgb(float r, float g, float b) {
-        int ri = Mth.clamp((int) (r * 255.0F), 0, 255);
-        int gi = Mth.clamp((int) (g * 255.0F), 0, 255);
-        int bi = Mth.clamp((int) (b * 255.0F), 0, 255);
+        int ri = Math.clamp((int) (r * 255.0F), 0, 255);
+        int gi = Math.clamp((int) (g * 255.0F), 0, 255);
+        int bi = Math.clamp((int) (b * 255.0F), 0, 255);
         return (ri << 16) | (gi << 8) | bi;
     }
 

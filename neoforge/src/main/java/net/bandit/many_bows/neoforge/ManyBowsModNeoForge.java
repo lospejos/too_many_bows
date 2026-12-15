@@ -1,6 +1,8 @@
 package net.bandit.many_bows.neoforge;
 
 import net.bandit.many_bows.ManyBowsMod;
+import net.bandit.many_bows.neoforge.client.RelicParticleProviders;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.bandit.many_bows.config.PlatformCompatReloadRegistry;
 import net.bandit.many_bows.neoforge.config.NeoForgeCompatConfigHolder;
 import net.bandit.many_bows.neoforge.curio.CursedLanternCurio;
@@ -26,6 +28,10 @@ public final class ManyBowsModNeoForge {
         );
 
         ManyBowsMod.init();
+
+        if (FMLEnvironment.getDist().isClient()) {
+            RelicParticleProviders.register(modEventBus);
+        }
 
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(ModAttributesNeoForge::onEntityAttributeModification);

@@ -96,7 +96,7 @@ public class AstralArrow extends AbstractArrow {
                 this.getX(),
                 this.getY(),
                 this.getZ(),
-                SoundEvents.METAL_HIT,
+                SoundEvents.METAL.hitSound().orElseThrow(),
                 SoundSource.PLAYERS,
                 config.ricochet_sound_volume,
                 config.ricochet_sound_pitch
